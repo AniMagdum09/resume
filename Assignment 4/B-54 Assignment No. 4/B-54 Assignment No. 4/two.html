@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Repo Fetcher</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        
+        /* Input Styling */
+        .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 20px; background-color: #24292e; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #444; }
+
+        /* Table Styling */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; display: none; /* Hidden by default */ }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f4f4f4; color: #333; }
+        tr:hover { background-color: #f1f1f1; }
+        
+        /* Utilities */
+        .error { color: red; margin-top: 10px; }
+        .loading { color: #666; font-style: italic; }
+        a { color: #0366d6; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Fetch User Repositories</h2>
+    <div class="search-box">
+        <input type="text" id="username" placeholder="Enter GitHub Username (e.g., google)">
+        <button onclick="getRepositories()">Load Repos</button>
+    </div>
+
+    <div id="message"></div>
+
+    <table id="repoTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Stars (★)</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+    </table>
+</div>
+
+<script>
+    async function getRepositories() {
+        const user = document.getElementById('username').value.trim();
+        const table = document.getElementById('repoTable');
+        const tbody = document.getElementById('tableBody');
+        const msgDiv = document.getElementById('message');
+
+        // Reset UI
+        tbody.innerHTML = ''; 
+        table.style.display = 'none';
+        msgDiv.innerHTML = '';
+
+        if (!user) {
+            msgDiv.innerHTML = '<p class="error">Please enter a username.</p>';
+            return;
+        }
+
+        msgDiv.innerHTML = '<p class="loading">Fetching repositories...</p>';
+
+        try {
+            // --- AJAX REQUEST (Using Fetch API) ---
+            const url = `https://api.github.com/users/${user}/repos?sort=updated`;
+            const response = await fetch(url);
+
+            // Handle User Not Found (404)
+            if (!response.ok) {
+                if(response.status === 404) throw new Error('User not found');
+                throw new Error(`Error: ${response.status}`);
+            }
+
+            const repos = await response.json();
+
+            // Handle Empty Account
+            if (repos.length === 0) {
+                msgDiv.innerHTML = '<p>No public repositories found for this user.</p>';
+                return;
+            }
+
+            // --- POPULATE TABLE ---
+            repos.forEach(repo => {
+                const row = document.createElement('tr');
+                
+                // Create cells
+                row.innerHTML = `
+                    <td><strong>${repo.name}</strong></td>
+                    <td>${repo.description ? repo.description : '<em>No description</em>'}</td>
+                    <td>${repo.stargazers_count}</td>
+                    <td><a href="${repo.html_url}" target="_blank">View Repo</a></td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Show Table and clear loading message
+            table.style.display = 'table';
+            msgDiv.innerHTML = '';
+
+        } catch (error) {
+            console.error(error);
+            msgDiv.innerHTML = `<p class="error">${error.message}</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form & Password Validation</title>
+    <style>
+        body { font-family: Arial; }
+        .error { color: red; font-size: 14px; }
+        input, textarea { display: block; margin-bottom: 5px; }
+    </style>
+
+    <script>
+        function validatePassword() {
+            let pwd = document.getElementById("password").value;
+            let msg = document.getElementById("pwdMsg");
+
+            let pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+            if (pattern.test(pwd)) {
+                msg.innerHTML = "Password is Strong";
+                msg.style.color = "green";
+            } else {
+                msg.innerHTML = "Password is Weak";
+                msg.style.color = "red";
+            }
+        }
+
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let website = document.getElementById("website").value.trim();
+            let message = document.getElementById("message").value.trim();
+
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let urlPattern = /^(https?:\/\/)?([\w\-]+\.)+[a-z]{2,6}(\/\S*)?$/;
+
+            let valid = true;
+
+            document.getElementById("nameErr").innerHTML = "";
+            document.getElementById("emailErr").innerHTML = "";
+            document.getElementById("webErr").innerHTML = "";
+            document.getElementById("msgErr").innerHTML = "";
+
+            if (name === "") {
+                document.getElementById("nameErr").innerHTML = "This field is required";
+                valid = false;
+            }
+
+            if (!emailPattern.test(email)) {
+                document.getElementById("emailErr").innerHTML = "A valid email address is required";
+                valid = false;
+            }
+
+            if (!urlPattern.test(website)) {
+                document.getElementById("webErr").innerHTML = "A valid url is required";
+                valid = false;
+            }
+
+            if (message === "") {
+                document.getElementById("msgErr").innerHTML = "This field is required";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+</head>
+
+<body>
+<h2>Form Validation</h2>
+
+<form onsubmit="return validateForm()">
+
+    Name:
+    <input type="text" id="name">
+    <span class="error" id="nameErr"></span>
+
+    Email:
+    <input type="text" id="email">
+    <span class="error" id="emailErr"></span>
+
+    Website:
+    <input type="text" id="website">
+    <span class="error" id="webErr"></span>
+
+    Message:
+    <textarea id="message"></textarea>
+    <span class="error" id="msgErr"></span>
+
+    Password:
+    <input type="password" id="password" onkeyup="validatePassword()">
+    <span id="pwdMsg"></span>
+
+    <br><br>
+    <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>

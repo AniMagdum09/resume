@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniruddha Magdum | Resume</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #eef2f7;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    padding: 40px 15px;
+}
+
+.resume {
+    max-width: 950px;
+    margin: auto;
+    display: flex;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* LEFT PANEL */
+.left {
+    width: 32%;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 40px 30px;
+}
+
+.profile-wrapper {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-pic {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid #14b8a6;
+    object-fit: cover;
+}
+
+.left h3 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    margin-bottom: 12px;
+    color: #14b8a6;
+}
+
+.left p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.left ul {
+    list-style: none;
+}
+
+.left li {
+    font-size: 14px;
+    margin-bottom: 6px;
+    padding-left: 10px;
+    position: relative;
+}
+
+.left li::before {
+    content: "•";
+    color: #14b8a6;
+    position: absolute;
+    left: 0;
+}
+
+/* RIGHT PANEL */
+.right {
+    width: 68%;
+    padding: 50px 50px;
+}
+
+.name {
+    font-size: 30px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.role {
+    font-size: 15px;
+    color: #14b8a6;
+    margin-bottom: 35px;
+}
+
+.section {
+    margin-bottom: 35px;
+}
+
+.section h2 {
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    position: relative;
+    color: #0f172a;
+}
+
+.section h2::after {
+    content: "";
+    width: 60px;
+    height: 3px;
+    background: #14b8a6;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    border-radius: 3px;
+}
+
+.section p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.section ul {
+    padding-left: 18px;
+    margin-top: 8px;
+}
+
+.section li {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+    .resume{
+        flex-direction: column;
+    }
+    .left, .right{
+        width: 100%;
+    }
+    .right{
+        padding: 40px 30px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="resume">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <div class="profile-wrapper">
+            <img src="MyPhoto.png" class="profile-pic">
+        </div>
+
+        <h3>CONTACT</h3>
+        <p>📞 9403686435</p>
+        <p>📧 aniruddhamagdum09@gmail.com</p>
+        <p>📍 Kolhapur, Maharashtra</p>
+
+        <h3>SKILLS</h3>
+        <ul>
+            <li>HTML, CSS, JavaScript</li>
+            <li>Java Fundamentals</li>
+            <li>MySQL</li>
+            <li>Git (Basics)</li>
+        </ul>
+
+        <h3>LANGUAGES</h3>
+        <ul>
+            <li>Marathi</li>
+            <li>English</li>
+            <li>Hindi</li>
+        </ul>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <div class="name">Aniruddha Magdum</div>
+        <div class="role">Computer Science & Engineering Student | Aspiring Software Developer</div>
+
+        <div class="section">
+            <h2>Career Objective</h2>
+            <p>
+                Motivated engineering student passionate about software development and
+                analytical problem-solving. Seeking opportunities to enhance technical
+                skills and contribute to impactful and scalable solutions.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Education</h2>
+            <p><strong>Bachelor of Technology (B.Tech)</strong><br>
+            Walchand Institute of Technology, Solapur</p>
+
+            <p><strong>Secondary & Higher Secondary Education</strong><br>
+            Ichalkaranji Highschool & Jr. College, Ichalkaranji</p>
+        </div>
+
+        <div class="section">
+            <h2>Projects</h2>
+            <ul>
+                <li>Hotel Management System – Web-based application for managing hotel operations.</li>
+                <li>Number Plate Detection – Vehicle recognition system with automated announcement feature.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Strengths</h2>
+            <ul>
+                <li>Analytical & logical thinking</li>
+                <li>Fast learner and adaptable</li>
+                <li>Strong teamwork skills</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Universities by Country (AJAX)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input, button {
+            padding: 8px;
+            margin-right: 8px;
+        }
+        ul {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Search Universities by Country</h2>
+
+<form onsubmit="getUniversities(event)">
+    <input type="text" id="country" placeholder="Enter country name" required>
+    <button type="submit">Search</button>
+</form>
+
+<ul id="universityList"></ul>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country States Fetcher (Axios)</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background-color: #f4f4f9; }
+        .container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex-grow: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        #results { margin-top: 20px; border-top: 1px solid #eee; padding-top: 10px; }
+        .state-item { padding: 8px; border-bottom: 1px solid #eee; color: #555; }
+        .error { color: red; }
+        .loading { color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>State Finder (Axios)</h2>
+    <p>Enter a country name to fetch states using Axios.</p>
+    
+    <div class="input-group">
+        <input type="text" id="countryInput" placeholder="e.g., Nigeria, India, Canada" value="Nigeria">
+        <button onclick="fetchStates()">Get States</button>
+    </div>
+
+    <div id="results"></div>
+</div>
+
+<script>
+    async function fetchStates() {
+        const countryName = document.getElementById('countryInput').value.trim();
+        const resultsDiv = document.getElementById('results');
+        
+        if (!countryName) {
+            resultsDiv.innerHTML = '<p class="error">Please enter a country name.</p>';
+            return;
+        }
+
+        resultsDiv.innerHTML = '<p class="loading">Fetching data via Axios...</p>';
+
+        try {
+            // --- AXIOS IMPLEMENTATION ---
+            // 1. URL and Body are passed directly.
+            // 2. No need to manually set headers for JSON or stringify the body.
+            const response = await axios.post('https://countriesnow.space/api/v0.1/countries/states', {
+                country: countryName
+            });
+
+            // 3. Axios puts the actual server response inside the .data property
+            const apiResponse = response.data;
+
+            // Handle API-specific logic errors (e.g., "Country not found")
+            if (apiResponse.error) {
+                resultsDiv.innerHTML = `<p class="error">Error: ${apiResponse.msg}</p>`;
+                return;
+            }
+
+            const states = apiResponse.data.states;
+            
+            if (states.length === 0) {
+                resultsDiv.innerHTML = '<p>No states found for this country.</p>';
+                return;
+            }
+
+            let html = `<h3>States in ${apiResponse.data.name}:</h3>`;
+            html += `<div>`;
+            states.forEach(state => {
+                const code = state.state_code ? `(${state.state_code})` : '';
+                html += `<div class="state-item">${state.name} ${code}</div>`;
+            });
+            html += `</div>`;
+
+            resultsDiv.innerHTML = html;
+
+        } catch (error) {
+            console.error('Axios error:', error);
+            // Axios allows easy access to the error response if the server sent one
+            if (error.response) {
+                resultsDiv.innerHTML = `<p class="error">Server Error: ${error.response.status}</p>`;
+            } else if (error.request) {
+                resultsDiv.innerHTML = '<p class="error">Network Error: No response received.</p>';
+            } else {
+                resultsDiv.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

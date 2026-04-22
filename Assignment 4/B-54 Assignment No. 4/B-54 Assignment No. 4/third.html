@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Finder</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 2rem; background-color: #f0f2f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        /* Input Form Styling */
+        .search-form { display: flex; gap: 10px; margin-bottom: 20px; }
+        input[type="text"] { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        button { padding: 12px 24px; background-color: #4A90E2; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #357ABD; }
+
+        /* Table Styling */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; display: none; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; color: #333; font-weight: 600; }
+        tr:hover { background-color: #f1f1f1; }
+        
+        /* Status Messages */
+        #status { margin-top: 15px; font-weight: bold; }
+        .error { color: #d9534f; }
+        .success { color: #28a745; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Search Universities by Country</h2>
+    
+    <form class="search-form" onsubmit="event.preventDefault(); getUniversities();">
+        <input type="text" id="countryInput" placeholder="Enter Country (e.g., India, United States)" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div id="status"></div>
+
+    <table id="uniTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>University Name</th>
+                <th>Website</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+    </table>
+</div>
+
+<script>
+    async function getUniversities() {
+        const country = document.getElementById('countryInput').value.trim();
+        const table = document.getElementById('uniTable');
+        const tbody = document.getElementById('tableBody');
+        const statusDiv = document.getElementById('status');
+
+        // 1. Reset Display
+        tbody.innerHTML = '';
+        table.style.display = 'none';
+        statusDiv.className = '';
+        statusDiv.innerHTML = 'Loading universities...';
+
+        if (!country) return;
+
+        try {
+            // 2. API Call
+            // Note: We use the user-provided endpoint structure
+            const url = `http://universities.hipolabs.com/search?country=${encodeURIComponent(country)}`;
+            
+            const response = await fetch(url);
+            
+            if (!response.ok) {
+                throw new Error("Network response was not ok");
+            }
+
+            const data = await response.json();
+
+            // 3. Handle Empty Results
+            if (data.length === 0) {
+                statusDiv.innerHTML = `No universities found for "${country}".`;
+                statusDiv.className = 'error';
+                return;
+            }
+
+            // 4. Populate Table
+            data.forEach((uni, index) => {
+                const row = document.createElement('tr');
+                
+                // Check if web_pages array exists and has a link
+                const link = (uni.web_pages && uni.web_pages[0]) 
+                    ? `<a href="${uni.web_pages[0]}" target="_blank">Visit</a>` 
+                    : 'N/A';
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${uni.name}</td>
+                    <td>${link}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // 5. Update UI
+            statusDiv.innerHTML = `Found ${data.length} universities in ${country}.`;
+            statusDiv.className = 'success';
+            table.style.display = 'table';
+
+        } catch (error) {
+            console.error(error);
+            statusDiv.innerHTML = "Error fetching data. Please try again later.";
+            statusDiv.className = 'error';
+        }
+    }
+</script>
+
+</body>
+</html>

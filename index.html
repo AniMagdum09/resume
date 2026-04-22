@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | CSE Student</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES (THEME CONFIG) --- */
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark-bg: #1e272e;
+            --light-bg: #f5f6fa;
+            --text-dark: #2d3436;
+            --text-light: #dfe6e9;
+            --glass-light: rgba(255, 255, 255, 0.85);
+            --glass-dark: rgba(45, 52, 54, 0.95);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            
+            /* Default State (Light Mode) */
+            --bg-body: #e0e5ec;
+            --card-bg: var(--glass-light);
+            --text-main: var(--text-dark);
+            --text-muted: #636e72;
+            --accent: var(--primary);
+        }
+
+        /* Dark Mode Override */
+        body.dark-mode {
+            --bg-body: #121212;
+            --card-bg: var(--glass-dark);
+            --text-main: var(--text-light);
+            --text-muted: #b2bec3;
+            --accent: var(--secondary);
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * { box-sizing: border-box; transition: background-color 0.3s, color 0.3s; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-body);
+            /* Subtle animated background mesh */
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                              radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- MAIN CONTAINER (The Glass Card) --- */
+        .resume-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: var(--shadow);
+            display: flex;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+            position: relative;
+        }
+
+        /* --- DARK MODE TOGGLE SWITCH --- */
+        .theme-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-body);
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            color: var(--text-main);
+            font-size: 1.2rem;
+        }
+        .theme-switch:hover { transform: scale(1.1); }
+
+        /* --- LEFT SIDEBAR --- */
+        .sidebar {
+            width: 35%;
+            background: linear-gradient(135deg, var(--primary), #4834d4);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            object-fit: cover;
+            margin-bottom: 20px;
+            background-color: #fff;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .sidebar h2 { margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 10px; width: 100%; }
+
+        .contact-info { width: 100%; text-align: left; font-size: 0.9rem; }
+        .contact-row { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; }
+        .contact-row i { background: rgba(255,255,255,0.2); padding: 8px; border-radius: 50%; width: 35px; text-align: center; }
+
+        /* Tech Stack Tags */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .skill-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- RIGHT CONTENT --- */
+        .content {
+            width: 65%;
+            padding: 50px;
+            color: var(--text-main);
+        }
+
+        .name-title h1 {
+            font-size: 3rem;
+            margin: 0;
+            background: -webkit-linear-gradient(45deg, var(--primary), #00d2d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            animation: slideInDown 0.8s ease-out;
+        }
+        
+        .name-title span {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-header {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header::after {
+            content: '';
+            flex-grow: 1;
+            height: 2px;
+            background: var(--accent);
+            opacity: 0.3;
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: rgba(0,0,0,0.03);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 10px 10px 0;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        /* Dark mode adjustment for card */
+        body.dark-mode .project-card { background: rgba(255,255,255,0.05); }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 5px; display: flex; justify-content: space-between; }
+        .project-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+        
+        .btn-link {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .btn-link:hover { text-decoration: underline; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .resume-wrapper { flex-direction: column; }
+            .sidebar { width: 100%; padding: 30px; }
+            .content { width: 100%; padding: 30px; }
+            .theme-switch { top: 10px; right: 10px; }
+        }
+        
+        /* --- PRINT FIX --- */
+        @media print {
+            body { background: white; padding: 0; }
+            .resume-wrapper { box-shadow: none; border: none; width: 100%; max-width: 100%; }
+            .theme-switch { display: none; }
+            .sidebar { -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-wrapper">
+        
+        <button class="theme-switch" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+
+        <aside class="sidebar">
+            <img src="https://via.placeholder.com/160" alt="Profile" class="profile-pic">
+            
+            <h2>Contact</h2>
+            <div class="contact-info">
+                <div class="contact-row">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>email@example.com</span>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>linkedin.com/in/user</span>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-brands fa-github"></i>
+                    <span>github.com/user</span>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Solapur, India</span>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 40px;">Tech Stack</h2>
+            <div class="skills-grid">
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Android Studio</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">Git/GitHub</span>
+                <span class="skill-tag">HTML5/CSS3</span>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="name-title">
+                <h1>Your Name</h1>
+                <span>CSE Student & Developer</span>
+            </div>
+
+            <div class="section-header"><i class="fa-solid fa-user"></i> About Me</div>
+            <p style="color: var(--text-muted); line-height: 1.7;">
+                I am a Third Year Computer Science Engineering student at WIT Solapur. 
+                I have a strong passion for solving complex problems using <strong>Java</strong> and <strong>Python</strong>.
+                Currently focusing on Android Development and exploring the world of AI.
+            </p>
+
+            <div class="section-header"><i class="fa-solid fa-code"></i> Projects</div>
+
+            <div class="project-card">
+                <div class="project-title">
+                    MilkTracker App
+                    <span style="font-size: 0.8rem; background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px;">Android</span>
+                </div>
+                <p class="project-desc">
+                    A comprehensive Android application for managing milk distribution logistics. 
+                    Features include real-time data logging, customer management, and monthly billing reports.
+                </p>
+                <a href="#" class="btn-link">View on GitHub &rarr;</a>
+            </div>
+
+            <div class="project-card">
+                <div class="project-title">
+                    AI Voice Assistant
+                    <span style="font-size: 0.8rem; background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px;">Python</span>
+                </div>
+                <p class="project-desc">
+                    Desktop automation tool built with Python. Capable of executing system commands, web scraping, and natural language processing for basic queries.
+                </p>
+                <a href="#" class="btn-link">View on GitHub &rarr;</a>
+            </div>
+
+            <div class="section-header"><i class="fa-solid fa-graduation-cap"></i> Education</div>
+            <div style="margin-bottom: 15px;">
+                <h3 style="margin: 0;">B.Tech Computer Science</h3>
+                <p style="margin: 5px 0; color: var(--text-muted);">Walchand Institute of Technology, Solapur</p>
+                <small style="color: var(--accent); font-weight: bold;">2023 - 2027 (Current CGPA: 8.5)</small>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Simple JavaScript to toggle Dark Mode
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+    </script>
+
+</body>
+</html>
